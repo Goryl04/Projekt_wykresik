@@ -1,0 +1,62 @@
+nav:
+    label: Nawigacja główna
+    home: Start
+    vehicles: Pojazdy
+    add: Dodaj
+    chart: Wykres
+    settings: Ustawienia
+
+settings:
+    title: Ustawienia
+    your_account: Twoje konto
+    logout: Wyloguj się
+    back: Wróć do ustawień
+    cookie_hint: Język i powiadomienia zapisywane w ciasteczku.
+
+    group:
+        account: Konto
+        preferences: Preferencje
+        info: Informacje
+
+    edit:
+        title: Edytuj dane
+        subtitle: Zmiana hasła
+    notifications:
+        title: Powiadomienia
+        subtitle: Potwierdzenia i alert o najniższej cenie
+    language:
+        title: Język
+    privacy:
+        title: Prywatność
+        subtitle: Przechowywane dane i ciasteczka
+    contact:
+        title: Kontakt
+        subtitle: Adresy e-mail zespołu
+
+    edit_page:
+        email: E-mail
+        readonly: tylko odczyt
+        password_heading: Zmiana hasła
+        current_password: Obecne hasło
+        new_password: Nowe hasło
+        repeat_password: Powtórz nowe hasło
+        placeholder: Wpisz tekst
+        save: Zapisz
+        cancel: Anuluj
+
+    privacy_page:
+        stored_title: Przechowywane dane
+        stored:
+            email: Adres e-mail
+            password: Hasło (w postaci hashu)
+            vehicles: Pojazdy i kategorie
+            prices: Notowania cen (data, cena PLN)
+        cookies_title: Ciasteczka
+        cookies:
+            session: Sesja logowania
+            language: Język interfejsu (PL/EN)
+            notifications: Powiadomienia (wł./wył.)
+
+    contact_page:
+        lead: 'Zespół GORYLE – napisz do nas:'
+        write_to: 'Napisz do: %name%'

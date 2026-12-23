@@ -1,0 +1,62 @@
+nav:
+    label: Main navigation
+    home: Home
+    vehicles: Vehicles
+    add: Add
+    chart: Chart
+    settings: Settings
+
+settings:
+    title: Settings
+    your_account: Your account
+    logout: Log out
+    back: Back to settings
+    cookie_hint: Language & notifications saved in a cookie.
+
+    group:
+        account: Account
+        preferences: Preferences
+        info: Information
+
+    edit:
+        title: Edit details
+        subtitle: Change password
+    notifications:
+        title: Notifications
+        subtitle: Confirmations & lowest-price alert
+    language:
+        title: Language
+    privacy:
+        title: Privacy
+        subtitle: Stored data and cookies
+    contact:
+        title: Contact
+        subtitle: Team e-mail addresses
+
+    edit_page:
+        email: E-mail
+        readonly: read only
+        password_heading: Change password
+        current_password: Current password
+        new_password: New password
+        repeat_password: Repeat new password
+        placeholder: Type here
+        save: Save
+        cancel: Cancel
+
+    privacy_page:
+        stored_title: Stored data
+        stored:
+            email: E-mail address
+            password: Password (as a hash)
+            vehicles: Vehicles and categories
+            prices: Price entries (date, price in PLN)
+        cookies_title: Cookies
+        cookies:
+            session: Login session
+            language: Interface language (PL/EN)
+            notifications: Notifications (on/off)
+
+    contact_page:
+        lead: 'Team GORYLE – write to us:'
+        write_to: 'Write to: %name%'

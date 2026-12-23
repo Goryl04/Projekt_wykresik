@@ -1,0 +1,99 @@
+{% extends 'layout/app.html.twig' %}
+
+{% set active_nav = 'settings' %}
+
+{% block title %}{{ 'settings.title'|trans }}{% endblock %}
+
+{% block content %}
+    {% import 'macros/icons.html.twig' as icons %}
+
+    <header class="page-header">
+        <h1 class="page-header__title">{{ 'settings.title'|trans }}</h1>
+    </header>
+
+    <div class="page-body settings">
+
+        <section class="card account-card" aria-labelledby="account-label">
+            <span class="avatar" aria-hidden="true">{{ icons.icon('user') }}</span>
+
+            <div class="account-card__info">
+                <p class="account-card__label" id="account-label">{{ 'settings.your_account'|trans }}</p>
+                <p class="account-card__email placeholder"></p>
+            </div>
+
+            <div class="account-card__actions only-desktop">
+                <a class="btn btn--secondary" href="{{ path('app_settings_edit') }}">{{ 'settings.edit.title'|trans }}</a>
+                <a class="btn btn--secondary" href="#">{{ 'settings.logout'|trans }}</a>
+            </div>
+        </section>
+
+        <section class="settings-group only-mobile" aria-labelledby="group-account">
+            <h2 class="settings-group__title" id="group-account">{{ 'settings.group.account'|trans }}</h2>
+            <ul class="settings-group__list">
+                <li>
+                    <a class="list-row" href="{{ path('app_settings_edit') }}">
+                        <span class="list-row__text">
+                            <span class="list-row__title">{{ 'settings.edit.title'|trans }}</span>
+                            <span class="list-row__subtitle">{{ 'settings.edit.subtitle'|trans }}</span>
+                        </span>
+                        {{ icons.icon('chevron-right', 'list-row__chevron') }}
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <div class="settings__side">
+
+            <section class="settings-group" aria-labelledby="group-preferences">
+                <h2 class="settings-group__title" id="group-preferences">{{ 'settings.group.preferences'|trans }}</h2>
+                <ul class="settings-group__list">
+                    <li class="list-row">
+                        <label class="list-row__text" for="settings-notifications">
+                            <span class="list-row__title">{{ 'settings.notifications.title'|trans }}</span>
+                            <span class="list-row__subtitle">{{ 'settings.notifications.subtitle'|trans }}</span>
+                        </label>
+                        <input class="switch" type="checkbox" role="switch" id="settings-notifications" name="notifications">
+                    </li>
+                    <li class="list-row">
+                        <span class="list-row__text" id="settings-language-label">
+                            <span class="list-row__title">{{ 'settings.language.title'|trans }}</span>
+                        </span>
+                        <div class="segmented" role="radiogroup" aria-labelledby="settings-language-label">
+                            <input type="radio" id="settings-language-pl" name="language" value="pl" {{ app.request.locale == 'pl' ? 'checked' }}>
+                            <label for="settings-language-pl">PL</label>
+                            <input type="radio" id="settings-language-en" name="language" value="en" {{ app.request.locale == 'en' ? 'checked' }}>
+                            <label for="settings-language-en">EN</label>
+                        </div>
+                    </li>
+                </ul>
+                <p class="settings-group__hint">{{ 'settings.cookie_hint'|trans }}</p>
+            </section>
+
+            <section class="settings-group" aria-labelledby="group-info">
+                <h2 class="settings-group__title" id="group-info">{{ 'settings.group.info'|trans }}</h2>
+                <ul class="settings-group__list">
+                    <li>
+                        <a class="list-row" href="{{ path('app_settings_privacy') }}">
+                            <span class="list-row__text">
+                                <span class="list-row__title">{{ 'settings.privacy.title'|trans }}</span>
+                                <span class="list-row__subtitle">{{ 'settings.privacy.subtitle'|trans }}</span>
+                            </span>
+                            {{ icons.icon('chevron-right', 'list-row__chevron') }}
+                        </a>
+                    </li>
+                    <li>
+                        <a class="list-row" href="{{ path('app_settings_contact') }}">
+                            <span class="list-row__text">
+                                <span class="list-row__title">{{ 'settings.contact.title'|trans }}</span>
+                                <span class="list-row__subtitle">{{ 'settings.contact.subtitle'|trans }}</span>
+                            </span>
+                            {{ icons.icon('chevron-right', 'list-row__chevron') }}
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <a class="btn btn--secondary btn--block only-mobile" href="#">{{ 'settings.logout'|trans }}</a>
+    </div>
+{% endblock %}

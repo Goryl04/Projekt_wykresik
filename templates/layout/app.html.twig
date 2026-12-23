@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="app-shell">
+        {% include 'partials/_nav.html.twig' with { active: active_nav|default('') } %}
+
+        <main class="app-main" id="main">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+{% endblock %}

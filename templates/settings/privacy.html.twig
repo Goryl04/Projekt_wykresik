@@ -1,0 +1,47 @@
+{% extends 'layout/app.html.twig' %}
+
+{% set active_nav = 'settings' %}
+
+{% block title %}{{ 'settings.privacy.title'|trans }}{% endblock %}
+
+{% block content %}
+    {% import 'macros/icons.html.twig' as icons %}
+
+    <header class="page-header">
+        <a class="page-header__back only-mobile" href="{{ path('app_settings') }}" aria-label="{{ 'settings.back'|trans }}">
+            {{ icons.icon('arrow-left') }}
+        </a>
+        <h1 class="page-header__title">{{ 'settings.privacy.title'|trans }}</h1>
+    </header>
+
+    <div class="page-body">
+        <a class="back-link only-desktop" href="{{ path('app_settings') }}">
+            {{ icons.icon('arrow-left') }} {{ 'settings.back'|trans }}
+        </a>
+
+        <div class="info-grid">
+            <section class="card info-card" aria-labelledby="privacy-stored">
+                <h2 class="info-card__title" id="privacy-stored">{{ 'settings.privacy_page.stored_title'|trans }}</h2>
+                <ul class="bullet-list">
+                    <li>{{ 'settings.privacy_page.stored.email'|trans }}</li>
+                    <li>{{ 'settings.privacy_page.stored.password'|trans }}</li>
+                    <li>{{ 'settings.privacy_page.stored.vehicles'|trans }}</li>
+                    <li>{{ 'settings.privacy_page.stored.prices'|trans }}</li>
+                </ul>
+                <p class="placeholder placeholder--lines"></p>
+            </section>
+
+            <section class="card info-card" aria-labelledby="privacy-cookies">
+                <h2 class="info-card__title" id="privacy-cookies">{{ 'settings.privacy_page.cookies_title'|trans }}</h2>
+                <ul class="bullet-list">
+                    <li>{{ 'settings.privacy_page.cookies.session'|trans }}</li>
+                    <li>{{ 'settings.privacy_page.cookies.language'|trans }}</li>
+                    <li>{{ 'settings.privacy_page.cookies.notifications'|trans }}</li>
+                </ul>
+                <p class="placeholder placeholder--lines"></p>
+            </section>
+        </div>
+
+        <a class="btn btn--secondary btn--block only-mobile" href="{{ path('app_settings') }}">{{ 'settings.back'|trans }}</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'layout/app.html.twig' %}
+
+{% set active_nav = 'settings' %}
+
+{% block title %}{{ 'settings.edit.title'|trans }}{% endblock %}
+
+{% block content %}
+    {% import 'macros/icons.html.twig' as icons %}
+
+    <header class="page-header">
+        <a class="page-header__back only-mobile" href="{{ path('app_settings') }}" aria-label="{{ 'settings.back'|trans }}">
+            {{ icons.icon('arrow-left') }}
+        </a>
+        <h1 class="page-header__title">{{ 'settings.edit.title'|trans }}</h1>
+    </header>
+
+    <div class="page-body">
+        <a class="back-link only-desktop" href="{{ path('app_settings') }}">
+            {{ icons.icon('arrow-left') }} {{ 'settings.back'|trans }}
+        </a>
+
+        <form class="card card--desktop form-card" method="post" action="{{ path('app_settings_edit') }}">
+            <div class="field">
+                <label class="field__label" for="edit-email">{{ 'settings.edit_page.email'|trans }}</label>
+                <div class="field__control">
+                    <input class="input" type="email" id="edit-email" value="" readonly aria-describedby="edit-email-badge">
+                    <span class="field__badge" id="edit-email-badge">{{ 'settings.edit_page.readonly'|trans }}</span>
+                </div>
+            </div>
+
+            <h2 class="form-card__title">{{ 'settings.edit_page.password_heading'|trans }}</h2>
+
+            <div class="field">
+                <label class="field__label" for="edit-current-password">{{ 'settings.edit_page.current_password'|trans }}</label>
+                <input class="input" type="password" id="edit-current-password" name="current_password"
+                       autocomplete="current-password" placeholder="{{ 'settings.edit_page.placeholder'|trans }}">
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="edit-new-password">{{ 'settings.edit_page.new_password'|trans }}</label>
+                <input class="input" type="password" id="edit-new-password" name="new_password"
+                       autocomplete="new-password" placeholder="{{ 'settings.edit_page.placeholder'|trans }}">
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="edit-repeat-password">{{ 'settings.edit_page.repeat_password'|trans }}</label>
+                <input class="input" type="password" id="edit-repeat-password" name="new_password_repeat"
+                       autocomplete="new-password" placeholder="{{ 'settings.edit_page.placeholder'|trans }}">
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn--primary" type="submit">{{ 'settings.edit_page.save'|trans }}</button>
+                <a class="btn btn--secondary" href="{{ path('app_settings') }}">{{ 'settings.edit_page.cancel'|trans }}</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% import 'macros/icons.html.twig' as icons %}
+
+{% set nav_items = [
+    { key: 'home',     route: null,           icon: 'home' },
+    { key: 'vehicles', route: null,           icon: 'vehicles' },
+    { key: 'add',      route: null,           icon: 'add' },
+    { key: 'chart',    route: null,           icon: 'chart' },
+    { key: 'settings', route: 'app_settings', icon: 'settings' },
+] %}
+
+<nav class="app-nav" aria-label="{{ 'nav.label'|trans }}">
+    <a class="app-nav__brand" href="#" aria-label="{{ 'nav.home'|trans }}">
+        <span class="app-nav__logo" aria-hidden="true"></span>
+        <span class="app-nav__name placeholder"></span>
+    </a>
+
+    <ul class="app-nav__list">
+        {% for item in nav_items %}
+            {% set is_active = (active|default('')) == item.key %}
+            <li>
+                <a class="app-nav__link{{ is_active ? ' is-active' }}"
+                   href="{{ item.route ? path(item.route) : '#' }}"
+                   {% if is_active %}aria-current="page"{% endif %}>
+                    <span class="app-nav__icon">{{ icons.icon(item.icon) }}</span>
+                    <span>{{ ('nav.' ~ item.key)|trans }}</span>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</nav>

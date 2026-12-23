@@ -1,0 +1,53 @@
+{% extends 'layout/app.html.twig' %}
+
+{% set active_nav = 'settings' %}
+
+{% block title %}{{ 'settings.contact.title'|trans }}{% endblock %}
+
+{% block content %}
+    {% import 'macros/icons.html.twig' as icons %}
+
+    {% set team = [
+        { name: 'Kacper Zimecki',  email: '' },
+        { name: 'Dawid Zajkowski', email: '' },
+        { name: 'Jakub Jankowicz', email: '' },
+        { name: 'Artur Zinchyn',   email: '' },
+    ] %}
+
+    <header class="page-header">
+        <a class="page-header__back only-mobile" href="{{ path('app_settings') }}" aria-label="{{ 'settings.back'|trans }}">
+            {{ icons.icon('arrow-left') }}
+        </a>
+        <h1 class="page-header__title">{{ 'settings.contact.title'|trans }}</h1>
+    </header>
+
+    <div class="page-body">
+        <a class="back-link only-desktop" href="{{ path('app_settings') }}">
+            {{ icons.icon('arrow-left') }} {{ 'settings.back'|trans }}
+        </a>
+
+        <p class="contact-lead">{{ 'settings.contact_page.lead'|trans }}</p>
+
+        <ul class="contact-list">
+            {% for person in team %}
+                <li class="card contact-card">
+                    <span class="avatar avatar--sm" aria-hidden="true">{{ icons.icon('user') }}</span>
+                    <div class="contact-card__info">
+                        <p class="contact-card__name">{{ person.name }}</p>
+                        <p class="contact-card__email placeholder">{{ person.email }}</p>
+                    </div>
+                    {% if person.email %}
+                        <a class="icon-btn" href="mailto:{{ person.email }}"
+                           aria-label="{{ 'settings.contact_page.write_to'|trans({'%name%': person.name}) }}">
+                            {{ icons.icon('mail') }}
+                        </a>
+                    {% else %}
+                        <span class="icon-btn is-disabled" aria-hidden="true">{{ icons.icon('mail') }}</span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+
+        <a class="btn btn--secondary btn--block only-mobile" href="{{ path('app_settings') }}">{{ 'settings.back'|trans }}</a>
+    </div>
+{% endblock %}
